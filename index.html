@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b1a33">
+<title>EaaS · Panel de control</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;background:#0b1a33;color:#fff;font-family:system-ui,"Segoe UI",Arial,sans-serif}
+.scr{display:none;min-height:100%;flex-direction:column}.scr.on{display:flex}
+#s1{justify-content:center;padding:8vw;gap:5vw}
+.logo{font-weight:900;font-size:9vw;letter-spacing:-.02em}.logo b{color:#1f6bff}
+.k{font-size:3.2vw;letter-spacing:.25em;color:#ffd21f;font-weight:800}
+#s1 p{color:#9fb0cf;font-size:4.2vw;line-height:1.4}
+input{font-size:6vw;padding:4vw;border-radius:3vw;border:0;background:#fff;color:#0b1a33;font-weight:800;text-transform:uppercase;width:100%}
+.btn{font-size:5.5vw;font-weight:900;padding:4.5vw;border-radius:3vw;border:0;background:#1f6bff;color:#fff;width:100%}
+#top{display:flex;justify-content:space-between;align-items:center;padding:3vw 4vw;background:#071226;font-size:3.4vw;font-weight:700}
+#st.ok{color:#1fd17a}#st.no{color:#ff6b6b}
+#msg{padding:3vw 4vw;font-size:4vw;color:#cfe0ff;min-height:12vw;text-align:center;line-height:1.35}
+#msg b{color:#ffd21f;display:block;font-size:5.5vw;margin-bottom:1vw}
+#bar{margin:0 4vw;height:5vw;border-radius:3vw;background:#1b2c4d;overflow:hidden;position:relative}
+#barI{height:100%;width:0;background:linear-gradient(90deg,#1fd17a,#ffd21f,#ff3b3b);transition:width .3s}
+#barT{position:absolute;inset:0;text-align:center;font-size:3.2vw;font-weight:900;line-height:5vw;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
+#tap{margin:4vw;width:calc(100% - 8vw);height:30vw;border-radius:5vw;border:0;background:radial-gradient(circle at 50% 35%,#ffe94d,#ff9500);color:#000;font-size:8vw;font-weight:900;box-shadow:0 2vw 0 #b35c00;flex:none}
+#tap:active{transform:translateY(1.5vw);box-shadow:0 .5vw 0 #b35c00}
+#tap small{display:block;font-size:3.2vw;font-weight:700}
+.cat{padding:0 4vw;margin-top:2vw}
+.cat h4{font-size:3vw;letter-spacing:.2em;color:#7f93b8;margin:2.5vw 0 1.5vw}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2vw}
+.c{border:0;border-radius:2.5vw;padding:3.2vw 2vw;font-size:3.9vw;font-weight:800;background:#16284a;color:#fff;text-align:left;position:relative;overflow:hidden}
+.c:active{background:#1f6bff}
+.c.zap{grid-column:span 2;background:#5a1020;font-size:5vw;text-align:center}
+.cool .c{opacity:.35}
+#cd{position:fixed;left:50%;bottom:4vw;transform:translateX(-50%);background:#000c;padding:2vw 4vw;border-radius:5vw;font-size:3.4vw;font-weight:700;display:none}
+#live{flex:1;overflow:auto;padding-bottom:16vw}
+#lock{display:none;flex:1;align-items:center;justify-content:center;text-align:center;padding:8vw;font-size:5vw;color:#cfe0ff;line-height:1.4}
+#lock b{display:block;font-size:8vw;color:#ffd21f;margin-bottom:3vw}
+#pop{position:fixed;left:4vw;right:4vw;top:18vw;background:#ffd21f;color:#000;border-radius:4vw;padding:5vw;text-align:center;font-weight:900;font-size:5.5vw;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1);z-index:9}
+#pop.on{transform:scale(1)}
+#clap{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;z-index:20;animation:fl .5s steps(2) infinite;padding:6vw}
+#clap.on{display:flex}
+@keyframes fl{0%{background:#ffd21f;color:#000}50%{background:#ff3b3b;color:#fff}}
+#clap h1{font-size:12vw;line-height:1.05;font-weight:900}#clap p{font-size:20vw;margin-top:4vw}
+/* monitor (para que Elián vea los comandos) */
+#mon{justify-content:center;align-items:center;text-align:center;padding:6vw;background:#000}
+#monK{font-size:4vw;letter-spacing:.3em;color:#ffd21f;font-weight:800}
+#monT{font-size:11vw;font-weight:900;line-height:1.05;margin:3vw 0}
+#monB{font-size:5vw;color:#9fb0cf}#monCh{font-size:6vw;font-weight:900;margin-top:6vw}
+</style>
+</head>
+<body>
+<section id="s1" class="scr on">
+  <div class="logo">E<b>aa</b>S</div>
+  <div class="k">PANEL DE CONTROL · NEUROTRAJE D-9000</div>
+  <p>Vas a controlar el cuerpo de Elián. Literal. Elegí tu nombre de operador:</p>
+  <input id="nm" maxlength="12" placeholder="TU NOMBRE" autocomplete="off">
+  <button class="btn" id="go">TOMAR EL CONTROL</button>
+</section>
+
+<section id="game" class="scr">
+  <div id="top"><span id="me">OPERADOR</span><span id="st" class="no">○ CONECTANDO</span></div>
+  <div id="msg"></div>
+  <div id="bar"><div id="barI"></div><div id="barT">CARGA DEL TRAJE 0%</div></div>
+  <div id="live">
+    <button id="tap">⚡ CARGAR ⚡<small>apretá sin parar: llena el Caosómetro</small></button>
+    <div id="cmds">
+      <div class="cat"><h4>🦾 MOTOR</h4><div class="grid">
+        <button class="c" data-c="brazo">🙋 Brazo arriba</button><button class="c" data-c="salto">🦘 Saltar 3 veces</button>
+        <button class="c" data-c="giro">🌀 Girar 360°</button><button class="c" data-c="pose">💪 Fisicoculturista</button>
+        <button class="c" data-c="robot">🤖 Caminar robot</button><button class="c" data-c="piso">🪑 Al piso</button>
+        <button class="c" data-c="baile">🕺 Paso de baile</button></div></div>
+      <div class="cat"><h4>🎭 EMOCIONES</h4><div class="grid">
+        <button class="c" data-c="risa">😂 Risa loca</button><button class="c" data-c="llanto">😭 Llanto dramático</button>
+        <button class="c" data-c="panico">😱 Pánico</button><button class="c" data-c="amor">😍 Enamorarse</button></div></div>
+      <div class="cat"><h4>🗣️ VOZ</h4><div class="grid">
+        <button class="c" data-c="cordobes">🧉 Cordobés</button><button class="c" data-c="relator">⚽ Relator</button>
+        <button class="c" data-c="susurro">🤫 Susurro</button><button class="c" data-c="opera">🎤 Ópera</button>
+        <button class="c" data-c="gps">🧭 Voz de GPS</button></div></div>
+      <div class="cat"><h4>⚡ DESCARGA</h4><div class="grid">
+        <button class="c zap" data-c="zap">⚡ DESCARGA ELÉCTRICA ⚡</button></div></div>
+    </div>
+  </div>
+  <div id="lock"></div>
+  <div id="cd"></div>
+</section>
+
+<section id="mon" class="scr"><div id="monK">ESPERANDO ÓRDENES</div><div id="monT">—</div><div id="monB"></div><div id="monCh">0%</div></section>
+
+<div id="pop"></div>
+<div id="clap"><h1>AHORA VOS<br>SOS EL TRAJE</h1><h1 style="font-size:9vw;margin-top:4vw">APLAUDÍ</h1><p>👏</p></div>
+
+<script src="mqtt.min.js"></script>
+<script>
+const ROOM='cmc-r9x4'; // igual que en la pantalla
+const QS=new URLSearchParams(location.search);
+const BROKERS=QS.get('broker')?[QS.get('broker')]:['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
+const T_IN='eaas-sq/'+ROOM+'/in',T_OUT='eaas-sq/'+ROOM+'/out';
+const MON=QS.has('monitor');
+const NAMES={brazo:'BRAZO DERECHO ARRIBA',salto:'SALTÁ 3 VECES',giro:'GIRÁ 360°',pose:'POSE DE FISICOCULTURISTA',robot:'CAMINÁ COMO ROBOT',piso:'SENTATE EN EL PISO',baile:'PASO DE BAILE',risa:'RISA INCONTROLABLE',llanto:'LLANTO DRAMÁTICO',panico:'ATAQUE DE PÁNICO',amor:'ENAMORATE DE ALGUIEN',cordobes:'ACENTO CORDOBÉS',relator:'RELATOR DE FÚTBOL',susurro:'SUSURRANDO',opera:'CANTÁ COMO ÓPERA',gps:'VOZ DE GPS',zap:'⚡ DESCARGA ELÉCTRICA ⚡'};
+const $=s=>document.querySelector(s);
+let ID;try{ID=localStorage.getItem('eaas_id')}catch(e){}
+if(!ID){ID='p'+Math.random().toString(36).slice(2,10);try{localStorage.setItem('eaas_id',ID)}catch(e){}}
+let NAME='',clients=[],lastSeq=0,ph='',lastCur='',cmdReady=0;
+const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+
+function send(o){if(MON)return;o.id=ID;o.name=NAME;o.mid=Math.random().toString(36).slice(2);const s=JSON.stringify(o);clients.forEach(c=>{if(c.connected)c.publish(T_IN,s)})}
+function status(){const n=clients.filter(c=>c.connected).length;$('#st').textContent=n?'● EN LÍNEA':'○ CONECTANDO';$('#st').className=n?'ok':'no'}
+function connect(){
+ clients=BROKERS.map(u=>{let c;try{c=mqtt.connect(u,{clientId:'cel_'+ID+'_'+Math.random().toString(36).slice(2,6),reconnectPeriod:2000,connectTimeout:8000,keepalive:30,clean:true})}catch(e){return null}
+  c.on('connect',()=>{c.subscribe(T_OUT);status();send({t:'join'})});c.on('close',status);c.on('error',()=>{});
+  c.on('message',(t,m)=>{try{const o=JSON.parse(m.toString());if(typeof o.seq!=='number')return;if(o.seq<=lastSeq&&lastSeq-o.seq<500)return;lastSeq=o.seq;onState(o)}catch(e){}});return c}).filter(Boolean);
+ setInterval(()=>{send({t:'hb'});status()},4000);
+}
+let popT;function pop(t,ms){const e=$('#pop');e.innerHTML=t;e.classList.add('on');clearTimeout(popT);popT=setTimeout(()=>e.classList.remove('on'),ms||2500)}
+
+function onState(s){
+ if(MON){$('#monCh').textContent='CARGA '+s.ch+'%'+(s.q&&s.q.length?' · '+s.q.length+' en fila':'');
+  if(s.cur){$('#monK').textContent=s.cur.by?'ORDENADO POR '+s.cur.by:'SISTEMA';$('#monT').textContent=NAMES[s.cur.c]||s.cur.c;if(s.cur.c+s.cur.by!==lastCur){lastCur=s.cur.c+s.cur.by;vib(300)}}
+  else{$('#monK').textContent='ESPERANDO ÓRDENES';$('#monT').textContent='—';lastCur=''}
+  $('#monB').textContent=s.ph==='over'?'⚡ SOBRECARGA ⚡':'';return}
+ $('#barI').style.width=s.ch+'%';$('#barT').textContent='CARGA DEL TRAJE '+s.ch+'%';
+ if(s.done===ID){vib([80,40,80]);pop('🤖 ¡Elián está ejecutando<br>TU comando!')}
+ if(s.ev&&s.ev.id===ID){vib([200,80,200]);pop('💥 ¡VOS rompiste la presentación!<br><small>'+s.ev.n+'</small>',3500)}
+ const pos=s.q?s.q.indexOf(ID):-1;
+ let msg='';
+ if(s.ph==='wait')msg='<b>Conectado ✅</b>Esperá a que Elián te ceda el control.';
+ else if(s.ph==='lobby')msg='<b>Conectado ✅</b>En cualquier momento te da el control...';
+ else if(s.ph==='live')msg=pos>=0?`Tu comando está en la fila: <b>#${pos+1}</b>`:(s.cur?'Ahora: <b>'+(NAMES[s.cur.c]||'')+'</b>':'Mandale una orden 👇');
+ else if(s.ph==='over')msg='<b>⚡ SOBRECARGA ⚡</b>Lo rompieron. Mirá la pantalla.';
+ else if(s.ph==='end')msg='<b>👀</b>Mirá la pantalla.';
+ else if(s.ph==='rank'&&s.rank){const i=s.rank.findIndex(r=>r[0]===ID);msg=i>=0?`<b>${i===0?'👑 ¡SOS EL/LA CONTROLADOR/A DEL DÍA!':'Puesto #'+(i+1)}</b>${s.rank[i][2]} puntos`:'<b>¡Gracias!</b>'}
+ $('#msg').innerHTML=msg;
+ const canPlay=s.ph==='live';$('#live').style.display=canPlay?'':'none';
+ const lk=$('#lock');lk.style.display=canPlay?'none':'flex';lk.innerHTML=s.ph==='over'?'<div><b>⚡⚡⚡</b>Sistema caído</div>':s.ph==='rank'||s.ph==='end'?'<div><b>🎬</b>Fin de la demo</div>':'<div><b>⏳</b>El traje todavía no está a tu cargo</div>';
+ const clap=s.ph==='clap';if(clap&&ph!=='clap')vib([400,150,400,150,400,150,800]);$('#clap').classList.toggle('on',clap);
+ ph=s.ph}
+
+function press(el,fn){el.addEventListener('pointerdown',e=>{e.preventDefault();fn(e)})}
+let lastTap=0;press($('#tap'),()=>{const n=performance.now();if(n-lastTap<120)return;lastTap=n;send({t:'tap'});vib(12)});
+document.querySelectorAll('.c').forEach(b=>press(b,()=>{if(Date.now()<cmdReady)return;send({t:'cmd',c:b.dataset.c});vib(40);cmdReady=Date.now()+5000;pop('📡 Orden enviada:<br>'+NAMES[b.dataset.c],1600)}));
+setInterval(()=>{const r=Math.ceil((cmdReady-Date.now())/1000);$('#cmds').classList.toggle('cool',r>0);const cd=$('#cd');cd.style.display=r>0?'block':'none';cd.textContent='Próxima orden en '+r+' s'},200);
+
+$('#go').onclick=()=>{NAME=($('#nm').value||'').trim().toUpperCase().slice(0,12)||'ANÓNIMO';$('#me').textContent='🎮 '+NAME;
+ $('#s1').classList.remove('on');$('#game').classList.add('on');onState({ph:'wait',ch:0});connect()};
+$('#nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
+if(MON){$('#s1').classList.remove('on');$('#mon').classList.add('on');connect();try{navigator.wakeLock&&navigator.wakeLock.request('screen')}catch(e){}}
+</script>
+</body>
+</html>
