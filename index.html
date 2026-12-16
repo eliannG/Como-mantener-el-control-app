@@ -73,7 +73,7 @@ input{font-size:6vw;padding:4vw;border-radius:3vw;border:0;background:#fff;color
 <script>
 const ROOM='cmc-r9x4'; // igual que en la pantalla
 const QS=new URLSearchParams(location.search);
-const BROKERS=QS.get('broker')?[QS.get('broker')]:['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
+const BROKERS=QS.get('broker')?[QS.get('broker')]:['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'];
 const T_IN='eaas-sq/'+ROOM+'/in',T_OUT='eaas-sq/'+ROOM+'/out';
 const MON=QS.has('monitor');
 const $=s=>document.querySelector(s);
