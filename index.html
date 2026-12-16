@@ -67,7 +67,7 @@ input{font-size:6vw;padding:4vw;border-radius:3vw;border:0;background:#fff;color
 <section id="mon" class="scr"><div id="monK">ESPERANDO</div><div id="monT">—</div><div id="monB"></div></section>
 
 <div id="pop"></div>
-<div id="skinT"><div style="font-size:16vw">🎨</div><h1>¡TE TOCÓ!</h1><p>Sos estilista oficial de Elián.<br>Andá al escenario, agarrá la bolsa y elegí con qué vestirlo.</p><button id="skinOk">YA VOY 🏃</button></div>
+<div id="skinT"><div style="font-size:16vw">🎨</div><h1>¡TE TOCÓ!</h1><p>Elegís la skin de Elián.<br>Andá al escenario, agarrá la bolsa y elegí con qué vestirlo.</p><button id="skinOk">YA VOY 🏃</button></div>
 
 <script src="mqtt.min.js"></script>
 <script>
@@ -112,7 +112,7 @@ function onState(s){S=s;
  let m='';
  if(s.ph==='wait')m='<b>Conectado ✅</b>Esperá: en un ratito te toca.';
  else if(s.ph==='lobby')m='<b>¡Adentro! ✅</b>Mirá la pantalla. Estás por tomar el control.';
- else if(s.ph==='skin')m=mine?'<b>🎨 ¡Sos estilista!</b>Subí al escenario con la bolsa.':'<b>🎲 Sorteando estilistas...</b>Alguien va a vestir a Elián.';
+ else if(s.ph==='skin')m=mine?'<b>🎨 ¡Elegís la skin de Elián!</b>Subí al escenario con la bolsa.':'<b>🎲 Sorteando...</b>Alguien va a elegir la skin de Elián.';
  else if(s.ph==='live')m=s.vote?'':'<b>Reto en curso 👀</b>La próxima votación arranca en breve.';
  else if(s.ph==='rank'&&s.rank){const r=s.rank.find(x=>x[0]===ID);const ties=r?s.rank.filter(x=>x[3]===r[3]).length:0;
   m=r?(r[3]===1?`<b>👑 ¡CONTROLADOR/A DEL DÍA!</b>${r[2]} pts${ties>1?' · empatado con '+(ties-1):''}`:`<b>Puesto #${r[3]}</b>${r[2]} pts${ties>1?' · empate con '+(ties-1):''}`):'<b>¡Gracias por jugar!</b>'}
